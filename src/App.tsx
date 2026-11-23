@@ -16,6 +16,7 @@ function App() {
   return id
   }
   
+  console.log(tags)
   return (
     <>
       <div className={`grid h-dvh animationOne  ${panel ? 'lg:grid-cols-[min(12.25rem,60vw)_1fr] ' : ' lg:grid-cols-[3.125rem_1fr]'} grid-rows-[4rem_1fr] grid-cols-[3.125rem_1fr]`}>

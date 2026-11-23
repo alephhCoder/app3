@@ -20,7 +20,6 @@ export function Mainbar({createTag, tags}: MainbarProps) {
         const newId = Date.now()
         setList([...list, {id: newId, title: "", check: false, tagIds: []}])
         setEditId(newId)
-        console.log("clicked")
      }
      function newTag() {
         setShowOne(!showOne)
@@ -32,22 +31,24 @@ export function Mainbar({createTag, tags}: MainbarProps) {
         setTagColor("#fafafa")
         setTagTitle("")
      }
-     function toggleTag(id: number) {
+     function toggleTag(optionId: number, itemId: number) {
         setList(list.map(task => {
-            if (task.id !== id) return task
+            if (task.id !== itemId) return task
 
-            const newTagId = task.tagIds.includes(id) ?
-            task.tagIds.filter(exist => exist !== id) :
-            [...task.tagIds, id]
+            const newTagId = task.tagIds.includes(optionId) ?
+            task.tagIds.filter(exist => exist !== optionId) :
+            [...task.tagIds, optionId]
 
             return {...task, tagIds: newTagId}
      }))
      }
+
+     
      console.log(list)
     return (
         <>
         <div className="w-[clamp(224px,72.9vw,700px)]">
-        <UniversalCom clicked={() => addList()} text="Add New..." nclass="w-full p-6 border border-stroke" oclass="w-full mb-8 ml-2 mr-0"/>
+        <UniversalCom clicked={() => addList()} text="Add New..." panelMerge={false} nclass="w-full p-6 border border-stroke" oclass="w-full mb-8 ml-2 mr-0"/>
 
 
         {list.map(item => (
@@ -59,7 +60,7 @@ export function Mainbar({createTag, tags}: MainbarProps) {
                             <UniversalCom icon={<StickyNoteCheck />} clicked={() => {setEditId(null), setShowOne(false), setColorPop(false), setTagColor("#fafafa")}} iconClass="w-4 h-4" nclass="w-5 h-5" oclass="ml-auto mr-2" />
                         </div>
                         <div>
-                            <UniversalSel name="Tags" color="#808080" clicked={() => newTag()} oclass="ml-6 mt-1" onSelect={option => toggleTag(option.id)}  options={tags.map(t => ({id: t.id, label: t.title, color: t.color}) )} />
+                            <UniversalSel name="Tags" color="#808080" clicked={() => newTag()} oclass="ml-6 mt-1" onSelect={option => {toggleTag(option.id, item.id)}}  options={tags.map(t => ({id: t.id, label: t.title, color: t.color}) )} selectedIds={item.tagIds} />
                                 {showOne && (
                                     
                                     <div className="w-fit h-5 bg-default rounded border border-stroke cursor-pointer mt-1 flex flex-row items-center">
