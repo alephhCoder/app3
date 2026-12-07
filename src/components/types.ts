@@ -10,3 +10,7 @@ export type Tags = {
         title: string
         color: string
      }
+export type DueTextProps = {
+    date?: string
+}
+export type DueBucket = "later" | "today" | "overdue"
